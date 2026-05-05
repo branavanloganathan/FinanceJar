@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finance Jar – Financial Tracker</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════
+       AUTHENTICATION SCREEN
+  ═══════════════════════════════════════════════════ -->
+  <div id="authScreen" class="auth-screen">
+    <div class="auth-brand">
+      <div class="auth-logo-mark">FJ</div>
+      	<h1 class="auth-title">Finance<span>Jar</span></h1>
+      	<p class="auth-tagline" id="authTagline">Professional Financial Intelligence</p>
+      </div>
+
+    <!-- Login Panel -->
+    <div id="loginPanel" class="auth-panel">
+      <h2 class="auth-panel-heading" id="lblLogin">Sign In</h2>
+      
+	<div class="form-group">
+        <label id="lblUsername">Username</label>
+        <input type="text" id="loginUsername" class="form-input" autocomplete="username" />
+      	</div>
+      
+	<div class="form-group">
+        <label id="lblPassword">Password</label>
+        <input type="password" id="loginPassword" class="form-input" autocomplete="current-password" />
+      	</div>
+      
+	<div id="loginError" class="auth-error"></div>
+      	<button class="btn btn-primary btn-full" id="btnLogin">Sign In</button>
+      	<p class="auth-switch" id="switchToRegisterText">Don't have an account? <span id="switchToRegister">Register</span></p>
+    	</div>
+
+    <!-- Register Panel -->
+    <div id="registerPanel" class="auth-panel hidden">
+      	<h2 class="auth-panel-heading" id="lblRegister">Create Account</h2>
+      		
+		<div class="form-group">
+        		<label id="lblRegUsername">Username</label>
+        		<input type="text" id="regUsername" class="form-input" />
+      		</div>
+
+      		<div class="form-group">
+        		<label id="lblRegPassword">Password</label>
+        		<input type="password" id="regPassword" class="form-input" />
+      		</div>
+
+	        <div class="form-group">
+        		<label id="lblUserType">Account Type</label>
+        		<select id="regUserType" class="form-select">
+          			<option value="individual">Individual</option>
+          			<option value="family">Family</option>
+          			<option value="organization">Organization</option>
+        		</select>
+      		</div>
+
+      	<div id="registerError" class="auth-error"></div>
+      		<button class="btn btn-primary btn-full" id="btnRegister">Create Account</button>
+      		<p class="auth-switch" id="switchToLoginText">Already have an account? <span id="switchToLogin">Sign In</span></p>
+    	</div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+       MAIN APPLICATION SHELL
+  ═══════════════════════════════════════════════════ -->
+  <div id="appShell" class="app-shell hidden">
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-logo-mark">FJ</div>
+        	<span class="sidebar-brand-name">FinanceJar</span>
+     	</div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-section="dashboard" id="navDashboard">
+          <span class="nav-icon">◈</span>
+          <span class="nav-label" id="navLblDashboard">Dashboard</span>
+        </button>
+        
+	<button class="nav-item" data-section="income" id="navIncome">
+          <span class="nav-icon">↑</span>
+          <span class="nav-label" id="navLblIncome">Income</span>
+        </button>
+        
+	<button class="nav-item" data-section="expenses" id="navExpenses">
+          <span class="nav-icon">↓</span>
+          <span class="nav-label" id="navLblExpenses">Expenses</span>
+        </button>
+        
+	<button class="nav-item" data-section="reports" id="navReports">
+          <span class="nav-icon">▦</span>
+          <span class="nav-label" id="navLblReports">Reports</span>
+        </button>
+        
+	<button class="nav-item" data-section="settings" id="navSettings">
+          <span class="nav-icon">⚙</span>
+          <span class="nav-label" id="navLblSettings">Settings</span>
+        </button>
+        
+	<button class="nav-item" data-section="about" id="navAbout">
+          <span class="nav-icon">ℹ</span>
+          <span class="nav-label" id="navLblAbout">About</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-logout" id="btnLogout">
+          <span>⏻</span>
+          <span id="lblLogout">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-wrapper">
+
+      <!-- TOP BAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+          <div class="topbar-page-title" id="topbarTitle">Dashboard</div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="topbar-datetime" id="topbarDatetime"></div>
+          <div class="topbar-user">
+            <div class="user-avatar" id="userAvatar">U</div>
+            <div class="user-meta">
+              <span class="user-name" id="topbarUsername">User</span>
+              <span class="user-type-badge" id="topbarUserType">Individual</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- CONTENT AREA -->
+      <main class="content-area">
+
+        <!-- ─── DASHBOARD SECTION ─── -->
+        <section id="sectionDashboard" class="content-section active">
+          <div class="section-header">
+            <h2 class="section-title" id="dashTitle">Financial Overview</h2>
+            <div class="section-meta" id="dashMonthLabel"></div>
+          </div>
+
+          <!-- KPI Strip -->
+          <div class="kpi-strip">
+            <div class="kpi-card">
+              <div class="kpi-label" id="kpiLblIncome">Monthly Income</div>
+              <div class="kpi-value" id="kpiIncome">—</div>
+              <div class="kpi-sub" id="kpiIncomeAlt"></div>
+            </div>
+            
+	    <div class="kpi-card">
+              <div class="kpi-label" id="kpiLblExpected">Expected Spend</div>
+              <div class="kpi-value" id="kpiExpected">—</div>
+              <div class="kpi-sub" id="kpiExpectedPct"></div>
+            </div>
+            
+	    <div class="kpi-card">
+              <div class="kpi-label" id="kpiLblActual">Actual Spend</div>
+              <div class="kpi-value" id="kpiActual">—</div>
+              <div class="kpi-sub" id="kpiActualPct"></div>
+            </div>
+            
+            <div class="kpi-card">
+              <div class="kpi-label" id="kpiLblBalance">Remaining Balance</div>
+              <div class="kpi-value" id="kpiBalance">—</div>
+              <div class="kpi-sub" id="kpiBalancePct"></div>
+            </div>
+          </div>
+
+          <!-- Category Overview Table -->
+          <div class="dashboard-grid">
+            <div class="panel panel-wide">
+              <div class="panel-header">
+                <span class="panel-title" id="lblCategoryBreakdown">Category Breakdown</span>
+              </div>
+              
+	      <div class="panel-body">
+                <div id="categoryBreakdownTable" class="category-table"></div>
+              </div>
+            </div>
+            
+	      <div class="panel">
+              	<div class="panel-header">
+                	<span class="panel-title" id="lblOverviewChart">Overview Chart</span>
+               	</div>
+              
+		<div class="panel-body chart-container">
+                <canvas id="overviewChart" width="280" height="280"></canvas>
+                	<div id="overviewLegend" class="chart-legend"></div>
+              	</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── INCOME SECTION ─── -->
+        <section id="sectionIncome" class="content-section">
+          <div class="section-header">
+            <h2 class="section-title" id="incomeTitle">Income Management</h2>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="panel panel-wide">
+              <div class="panel-header">
+                <span class="panel-title" id="lblSetIncome">Set Monthly Income</span>
+              </div>
+              <div class="panel-body">
+                <div class="income-form">
+                  <div class="form-group">
+                    <label id="lblIncomeAmount">Monthly Income Amount (LKR)</label>
+                    <input type="number" id="incomeAmount" class="form-input form-input-large" placeholder="0.00" min="0" />
+                  </div>
+                  
+		  <div class="form-group">
+                    <label id="lblAltCurrency1">Preferred Currency 1</label>
+                    <select id="altCurrency1" class="form-select"></select>
+                  </div>
+                  
+		  <div class="form-group">
+                    <label id="lblAltCurrency2">Preferred Currency 2</label>
+                    <select id="altCurrency2" class="form-select"></select>
+                  </div>
+                  
+		  <button class="btn btn-primary" id="btnSaveIncome">Save Income</button>
+                </div>
+                
+		<div id="incomeSummaryBlock" class="income-summary-block"></div>
+              </div>
+            </div>
+            
+	    <div class="panel">
+              <div class="panel-header">
+                <span class="panel-title" id="lblCurrencyDisplay">Currency Display</span>
+              </div>
+              
+		<div class="panel-body">
+                	<div id="currencyDisplayBlock" class="currency-display-block"></div>
+              	</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── EXPENSES SECTION ─── -->
+        <section id="sectionExpenses" class="content-section">
+          <div class="section-header">
+            <h2 class="section-title" id="expTitle">Expense Tracker</h2>
+            <div class="section-actions">
+              <select id="expCategoryFilter" class="form-select form-select-sm"></select>
+            </div>
+          </div>
+
+          <!-- Expected vs Actual Header Banner -->
+          <div class="exp-vs-banner">
+            <div class="exp-vs-side expected-side">
+              <span class="exp-vs-label" id="lblExpected2">Expected</span>
+              <span class="exp-vs-amount" id="bannerExpected">—</span>
+            </div>
+            
+	    <div class="exp-vs-divider">VS</div>
+            <div class="exp-vs-side actual-side">
+              <span class="exp-vs-label" id="lblActual2">Actual</span>
+              <span class="exp-vs-amount" id="bannerActual">—</span>
+            </div>
+          </div>
+
+          <!-- Category Cards -->
+          <div id="expenseCategoryCards" class="expense-category-cards"></div>
+
+          <!-- Add Expense Modal -->
+          <div id="addExpenseModal" class="modal hidden">
+            <div class="modal-backdrop" id="modalBackdrop"></div>
+            	<div class="modal-card">
+              		<div class="modal-header">
+                		<span class="modal-title" id="modalTitle">Add Expense</span>
+                		<button class="modal-close" id="modalClose">✕</button>
+              		</div>
+              
+		<div class="modal-body">
+                	<div class="form-group">
+                  		<label id="lblModalCategory">Category</label>
+                  		<select id="modalCategory" class="form-select"></select>
+                	</div>
+                
+		<div class="form-group">
+                  <label id="lblModalSubItem">Sub-Item</label>
+                  <select id="modalSubItem" class="form-select"></select>
+                </div>
+                
+		<div class="form-group hidden" id="customSubItemGroup">
+                  <label id="lblCustomSubItem">Specify Sub-Item</label>
+                  <input type="text" id="customSubItem" class="form-input" />
+                </div>
+                
+		<div class="form-group">
+                  <label id="lblModalAmount">Amount (LKR)</label>
+                  <input type="number" id="modalAmount" class="form-input" placeholder="0.00" min="0" />
+                </div>
+                
+		<div class="form-group">
+                  <label id="lblModalNote">Note (Optional)</label>
+                  <input type="text" id="modalNote" class="form-input" />
+                </div>
+                
+		<div class="form-group">
+                  <label id="lblModalDate">Date</label>
+                  <input type="date" id="modalDate" class="form-input" />
+                </div>
+                
+		<div id="modalEditId" class="hidden"></div>
+              </div>
+              
+		<div class="modal-footer">
+                	<button class="btn btn-ghost" id="btnModalCancel">Cancel</button>
+                	<button class="btn btn-primary" id="btnModalSave">Save Entry</button>
+              	</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── REPORTS SECTION ─── -->
+        <section id="sectionReports" class="content-section">
+          <div class="section-header">
+            <h2 class="section-title" id="reportTitle">Reports & Analytics</h2>
+          </div>
+
+          <div class="report-filters">
+            <select id="reportPeriod" class="form-select form-select-sm">
+              <option value="monthly">Monthly</option>
+              <option value="weekly">Weekly</option>
+              <option value="daily">Daily</option>
+              <option value="yearly">Yearly</option>
+            </select>
+            <button class="btn btn-primary btn-sm" id="btnGenerateReport">Generate Report</button>
+            <button class="btn btn-ghost btn-sm" id="btnExportReport">Export PDF</button>
+          </div>
+
+          <div id="reportContent" class="report-content">
+            <div class="report-placeholder" id="reportPlaceholder">Select a period and generate report</div>
+          </div>
+        </section>
+
+        <!-- ─── SETTINGS SECTION ─── -->
+        <section id="sectionSettings" class="content-section">
+          <div class="section-header">
+            <h2 class="section-title" id="settingsTitle">Settings</h2>
+          </div>
+
+          <div class="settings-grid">
+
+            <!-- Profile -->
+            <div class="panel">
+              <div class="panel-header"><span class="panel-title" id="lblProfileSettings">Profile</span></div>
+              <div class="panel-body">
+                <div class="form-group">
+                  <label id="lblProfileName">Display Name</label>
+                  <input type="text" id="settingDisplayName" class="form-input" />
+                </div>
+                <button class="btn btn-primary btn-sm" id="btnSaveProfile">Save Profile</button>
+              </div>
+            </div>
+
+            <!-- Theme -->
+            <div class="panel">
+              <div class="panel-header"><span class="panel-title" id="lblThemeSettings">Appearance</span></div>
+              <div class="panel-body">
+                <div class="setting-row">
+                  <span id="lblDarkMode">Dark Mode</span>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="toggleDarkMode"/>
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Language -->
+            <div class="panel">
+              <div class="panel-header"><span class="panel-title" id="lblLanguageSettings">Language</span></div>
+              <div class="panel-body">
+                <div class="form-group">
+                  <label id="lblSelectLanguage">Select Language</label>
+                  <select id="settingLanguage" class="form-select">
+                    <option value="en">English</option>
+                    <option value="si">සිංහල (Sinhala)</option>
+                    <option value="ta">தமிழ் (Tamil)</option>
+                    <option value="fr">Français (French)</option>
+                    <option value="de">Deutsch (German)</option>
+                    <option value="zh">中文 (Chinese)</option>
+                    <option value="ja">日本語 (Japanese)</option>
+                    <option value="ar">العربية (Arabic)</option>
+                  </select>
+                </div>
+                <button class="btn btn-primary btn-sm" id="btnSaveLanguage">Apply Language</button>
+              </div>
+            </div>
+
+            <!-- Currency -->
+            <div class="panel">
+              <div class="panel-header"><span class="panel-title" id="lblCurrencySettings">Base Currency</span></div>
+              <div class="panel-body">
+                <div class="form-group">
+                  <label id="lblBaseCurrency">Base Currency</label>
+                  <select id="settingBaseCurrency" class="form-select"></select>
+                </div>
+                <button class="btn btn-primary btn-sm" id="btnSaveCurrency">Save Currency</button>
+              </div>
+            </div>
+
+            <!-- Security -->
+            <div class="panel">
+              <div class="panel-header"><span class="panel-title" id="lblSecuritySettings">Security</span></div>
+              <div class="panel-body">
+                <div class="form-group">
+                  <label id="lblNewPassword">New Password</label>
+                  <input type="password" id="settingNewPassword" class="form-input" />
+                </div>
+                <button class="btn btn-primary btn-sm" id="btnChangePassword">Update Password</button>
+                <div id="securityMsg" class="msg-success hidden"></div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ─── ABOUT SECTION ─── -->
+        <section id="sectionAbout" class="content-section">
+          <div class="section-header">
+            <h2 class="section-title" id="aboutTitle">About Finance Jar</h2>
+          </div>
+          
+	  <div class="about-container">
+            <div class="about-logo-block">
+              <div class="about-logo-mark">FJ</div>
+              <h2 class="about-app-name">Finance<span>Jar</span></h2>
+              <p class="about-version">Version 1.0.0 — 2026</p>
+            </div>
+            
+	    <div class="about-content">
+              <div class="about-card">
+                <h3>Project Overview</h3>
+                <p>Finance Jar is a professional-grade, fully offline financial intelligence system designed to help individuals, families, and organizations manage their income, track expenses, and compare expected versus actual spending — all from a clean, structured dashboard interface.</p>
+              </div>
+              
+	      <div class="about-card">
+                <h3>Academic Context</h3>
+                <p>This system was developed as an academic project under the guidance of <strong>Unicom TIC, Jaffna, Sri Lanka</strong>, for the academic year <strong>2026</strong>. The project demonstrates applied skills in front-end web development, financial logic systems, and user interface design — built entirely without frameworks or external libraries.</p>
+              </div>
+              
+	      <div class="about-card">
+                <h3>Technical Architecture</h3>
+                <ul class="about-tech-list">
+                  <li><span class="tech-tag">HTML5</span> Semantic structure and single-page application layout</li>
+                  <li><span class="tech-tag">CSS3</span> Responsive design system with light/dark theme support</li>
+                  <li><span class="tech-tag">JavaScript</span> All logic, data management, and rendering-no frameworks</li>
+                  <li><span class="tech-tag">LocalStorage</span> Fully offline data persistence-no backend required</li>
+                  <li><span class="tech-tag">Canvas API</span> Custom-built pie chart visualization engine</li>
+                </ul>
+              </div>
+              
+	      <div class="about-card">
+                <h3>Developer</h3>
+                <div class="about-dev-block">
+                  <div class="about-dev-avatar">BL</div>
+                  <div class="about-dev-info">
+                    <div class="about-dev-name">Branavan Loganathan</div>
+                    <div class="about-dev-id">Student ID: UT011651</div>
+                    <div class="about-dev-institution">Unicom TIC, Jaffna, Sri Lanka</div>
+                    <div class="about-dev-year">Academic Year: 2026</div>
+                  </div>
+                </div>
+              </div>
+              
+	      <div class="about-card">
+                <h3>Key Features</h3>
+                <div class="about-features-grid">
+                  <div class="about-feature-item"><span>◈</span> Expected vs Actual Tracking</div>
+                  <div class="about-feature-item"><span>◈</span> Multi-User Type Support</div>
+                  <div class="about-feature-item"><span>◈</span> Multi-Currency Display</div>
+                  <div class="about-feature-item"><span>◈</span> 8-Language Interface</div>
+                  <div class="about-feature-item"><span>◈</span> Canvas Pie Charts</div>
+                  <div class="about-feature-item"><span>◈</span> Monthly Report Engine</div>
+                  <div class="about-feature-item"><span>◈</span> Light / Dark Themes</div>
+                  <div class="about-feature-item"><span>◈</span> Fully Offline</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main><!-- /content-area -->
+
+      <!-- FOOTER -->
+      <footer class="app-footer">
+        <span id="footerText">Copyright &copy; FinanceJar by Branavan Loganathan (UT011651)! All rights reserved!</span>
+      </footer>
+
+    </div><!-- /main-wrapper -->
+  </div><!-- /appShell -->
+
+  <script src="script.js"></script>
+</body>
+</html>
